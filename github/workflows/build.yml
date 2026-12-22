@@ -1,0 +1,17 @@
+name: Build StrengthClipper75
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name StrengthClipper75 StrengthClipper75.pyw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StrengthClipper75
+          path: dist/StrengthClipper75.exe
